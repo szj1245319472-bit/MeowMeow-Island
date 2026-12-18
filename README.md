@@ -15,3 +15,6 @@ This is a static, bilingual 3D portfolio. All runtime assets are included in thi
 
 网站图片为个人作品集展示素材。`vendor/` 中的 Three.js 相关代码保留其随附的许可证；第三方名称与商标归各自权利人所有。
 
+## Contributors
+
+- **GPT (Tars)**：AI 协作助手。
