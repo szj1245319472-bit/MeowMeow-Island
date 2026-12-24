@@ -17,4 +17,5 @@ This is a static, bilingual 3D portfolio. All runtime assets are included in thi
 
 ## Contributors
 
-- **GPT (Tars)**：AI 协作助手。
+- **ATARO**：项目作者与作品集设计。
+- **GPT (Tars)**：AI 协作助手；OpenAI 编程协作账号：[Codex](https://github.com/codex)。
