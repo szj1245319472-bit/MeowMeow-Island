@@ -47,6 +47,17 @@ export function createRoomSound(context, destination=context.destination) {
     source.connect(gain).connect(pan).connect(keyboardBus);source.start(at);
     source.onended=()=>{source.disconnect();gain.disconnect();pan.disconnect();};
   }
+  function thunder(){
+    const at=context.currentTime,source=context.createBufferSource();
+    source.buffer=noise;source.playbackRate.value=.52;
+    const filter=context.createBiquadFilter(),envelope=context.createGain();
+    filter.type='lowpass';filter.frequency.value=175;filter.Q.value=.35;
+    const gain=envelope.gain;gain.setValueAtTime(0,at);
+    gain.linearRampToValueAtTime(.85,at+.32);gain.linearRampToValueAtTime(.42,at+.83);
+    gain.linearRampToValueAtTime(.58,at+1.11);gain.exponentialRampToValueAtTime(.001,at+3.7);
+    source.connect(filter).connect(envelope).connect(rainGain);
+    source.start(at,Math.random()*3,4);
+  }
   function horn(at=context.currentTime){
     // A quiet two-tone car horn, softened by distance and the closed window.
     const gain=context.createGain(),filter=context.createBiquadFilter(),pan=context.createStereoPanner();
@@ -86,7 +97,7 @@ export function createRoomSound(context, destination=context.destination) {
       burst.onended=()=>{burst.disconnect();filter.disconnect();volume.disconnect();};
     }
   }
-  return {master,effects,key,horn,meow,cue,setRainReduced(reduced){const now=context.currentTime;rainGain.gain.cancelScheduledValues(now);rainGain.gain.setValueAtTime(rainGain.gain.value,now);rainGain.gain.linearRampToValueAtTime(reduced?.025:.65,now+.28);},setTypingEnabled(enabled){const now=context.currentTime;keyboardBus.gain.cancelScheduledValues(now);keyboardBus.gain.setTargetAtTime(enabled?1:0,now,.015);},duck(at){master.gain.cancelScheduledValues(at);master.gain.setValueAtTime(.28,at);master.gain.linearRampToValueAtTime(.22,at+.04);master.gain.setValueAtTime(.22,at+.42);master.gain.linearRampToValueAtTime(.28,at+.55);},setPlaying(playing){const now=context.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(playing?.28:0,now,playing?.14:.025);}};
+  return {master,effects,key,horn,thunder,meow,cue,setRainReduced(reduced){const now=context.currentTime;rainGain.gain.cancelScheduledValues(now);rainGain.gain.setValueAtTime(rainGain.gain.value,now);rainGain.gain.linearRampToValueAtTime(reduced?.025:.65,now+.28);},setTypingEnabled(enabled){const now=context.currentTime;keyboardBus.gain.cancelScheduledValues(now);keyboardBus.gain.setTargetAtTime(enabled?1:0,now,.015);},duck(at){master.gain.cancelScheduledValues(at);master.gain.setValueAtTime(.28,at);master.gain.linearRampToValueAtTime(.22,at+.04);master.gain.setValueAtTime(.22,at+.42);master.gain.linearRampToValueAtTime(.28,at+.55);},setPlaying(playing){const now=context.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(playing?.28:0,now,playing?.14:.025);}};
 }
 
 export function createRoomAmbience(){
@@ -139,10 +150,10 @@ export function createRoomAmbience(){
   window.addEventListener('pageshow',()=>void start());
   // Defer callbacks until the scene and its controls finish initializing.
   queueMicrotask(()=>void start());
-  return {meow,effect,setRainReduced,setTypingEnabled,get state(){return state();},update(dt,kitten,reduced){
+  return {thunder(){if(status==='playing')sound.thunder();},meow,effect,setRainReduced,setTypingEnabled,get state(){return state();},update(dt,kitten,reduced){
     const typing=kitten.reactionPhase==='typing'&&kitten.isTyping!==false;
     setTypingEnabled(typing);
-    kitten.arms.forEach((arm,i)=>{const up=arm.paw.position.y>.730;if(lifted[i]&&!up&&typing&&!reduced&&status==='playing')sound.key(context.currentTime,arm.sign);lifted[i]=up;});
+    kitten.arms.forEach((arm,i)=>{const up=arm.lifted;if(lifted[i]&&!up&&typing&&!reduced&&status==='playing')sound.key(context.currentTime,arm.sign);lifted[i]=up;});
     if(status!=='playing')return;
     // Reduced-motion visitors still hear keys without animating the paws.
     if(reduced&&typing){keyWait-=dt;if(keyWait<=0){sound.key();keyWait=.27+Math.random()*.11;}}

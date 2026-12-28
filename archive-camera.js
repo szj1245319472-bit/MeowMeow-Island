@@ -2,7 +2,12 @@ import * as THREE from 'three';
 
 // Each shot approaches the actual object from the open side of the desk.
 const shots = {
-  ai: [[1.45, 2.75, 1.65], [.02, 2.22, -.25]],
+  ai: [[2.02,2.62,1.52],[1.13,2.16,-.18]],
+  monitor: [[.86,2.62,2.28],[.02,2.22,-.13]],
+  keyboard: [[.94,3.26,1.48],[-.22,1.69,.61]],
+  mouse: [[1.11,2.57,1.61],[.47,1.66,.43]],
+  speakerLeft: [[-.31,2.33,1.27],[-.69,1.8,-.1]],
+  speakerRight: [[1.22,2.35,1.23],[.71,1.8,-.1]],
   drawing: [[1.25, 3.45, 1.8], [1.03, 1.66, .51]],
   photo: [[2.85, 2.5, 1.85], [2.25, 1.78, .2]],
   graphic: [[2.62, 3.12, 1.12], [2.35, 2.9, -1.27]],
@@ -53,16 +58,16 @@ export function createArchiveCamera(camera, controls, reduced) {
     get phase() { return phase; }, get key() { return key; },
     get busy() { return phase !== 'idle'; },
     async focus(name) {
-      const switching=Boolean(origin);
+
       if (!origin) origin = snapshot();
       key = name; phase = 'approaching';
-      return move(destination(name), switching?.32:.62, 'open');
+      return move(destination(name), .56, 'open');
     },
     async restore() {
       key = null;
       if (!origin) { stop(); phase = 'idle'; return; }
       phase = 'returning';
-      const restored = await move(origin, .42, 'idle');
+      const restored = await move(origin, .38, 'idle');
       if (restored) origin = null;
     },
     cancel() { stop(); origin = null; key = null; phase = 'idle'; },

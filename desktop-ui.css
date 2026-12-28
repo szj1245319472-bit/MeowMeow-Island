@@ -174,3 +174,109 @@ body.cinematic #panel .contact-actions button{min-height:44px;padding:8px 16px}
   #start-menu{max-height:calc(100dvh - 50px);overflow:auto}
   body.cinematic #desktop-start{min-height:36px}
 }
+
+/* Scene navigation: one entrance, then local folder changes. */
+body.cinematic #panel[open],body.cinematic #panel .category-card,body.cinematic #panel .work{animation:none}
+body.cinematic #panel .archive-intro:empty{display:none}
+body.cinematic #panel:is(.folders,[data-section=books],[data-section=music],[data-section=films],[data-section=games]){
+  height:auto;max-height:calc(100dvh - 92px);top:auto;bottom:56px;
+}
+body.cinematic #panel.folders{width:min(62vw,880px)}
+body.cinematic #panel.folders #panel-content,body.cinematic #panel:has(.collection-shelf) #panel-content{min-height:0}
+body.cinematic #panel:has(.collection-shelf){width:clamp(340px,36vw,420px)}
+body.cinematic #panel .category-card[aria-pressed=true]{background:var(--navy);box-shadow:var(--sunken)}
+body.cinematic #panel .category-card[aria-pressed=true] :is(strong,.category-number){color:var(--ice)}
+body.cinematic #panel .category-card[aria-pressed=true]::after{content:'\2713';margin-left:auto;font-size:18px;color:var(--yellow)}
+body.cinematic #panel .category-card:focus-visible{outline:2px dotted var(--indigo);outline-offset:2px}
+@media(max-width:759px){
+ body.cinematic #panel:is(.folders,[data-section=books],[data-section=music],[data-section=films],[data-section=games]){
+   width:calc(100% - 16px);bottom:44px;max-height:60dvh;
+ }
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.cinematic #panel .category-card{min-height:80px;padding:9px;gap:6px}
+ .category-number{font-size:20px}
+ .category-copy strong{font-size:14px;overflow-wrap:anywhere}
+}
+
+.folder-glyph{flex:none;width:48px;height:48px;color:var(--indigo)}
+body.cinematic #panel .category-card[aria-pressed=true] .folder-glyph{color:var(--ice)}
+@media(max-width:759px){
+ body.cinematic #panel{max-width:calc(100vw - 16px);margin:0}
+ .folder-glyph{width:24px;height:24px}
+ body.cinematic #panel .category-card{flex-wrap:wrap;align-content:center}
+ body.cinematic #panel .category-copy{flex:1}
+ body.cinematic #panel .category-card[aria-pressed=true]::after{font-size:12px;margin:0}
+}
+
+/* Stage 4: readable window chrome and a compact object drawer. */
+body.cinematic .brand #subtitle{font-size:14px}
+body.cinematic .brand #brand-fields{font-size:12px}
+body.cinematic .brand #brand-fields:empty{display:none}
+body.cinematic header nav button{height:44px;font-size:14px;min-width:64px}
+body.cinematic #hint{font-size:12px}
+#start-menu{width:min(294px,calc(100vw - 10px));max-height:calc(100dvh - 50px);overflow:auto;overscroll-behavior:contain}
+.start-items{min-width:0}
+.start-rail{align-self:stretch;height:auto;min-height:0}
+body.cinematic .start-items button{font-size:14px;padding:8px 10px;flex-shrink:0}
+.start-control-panel{grid-template-columns:1fr 1fr}
+.start-section-title{grid-column:1/-1;font-size:12px}
+body.cinematic .start-control-panel button{text-align:center;padding:6px;font-size:13px}
+@media(min-width:760px){body.cinematic .start-items button{min-height:38px}}
+#room-toggle::after{content:'\25B8';float:right}
+#room-toggle[aria-expanded=true]::after{content:'\25BE'}
+#room-items:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--ice);padding:4px;box-shadow:var(--sunken);gap:2px}
+body.cinematic #room-items button{background:transparent;text-align:center;padding:4px 1px;font-size:13px}
+body.cinematic #room-items button:is(:hover,:focus-visible){background:var(--navy);color:var(--ice)}
+#room-items [data-status]::after{content:attr(data-status);display:block;font:11px/1.35 monospace}
+#room-items [aria-pressed=true]{box-shadow:var(--sunken)}
+body.cinematic #panel .window-bar{font-size:16px;padding-left:9px}
+body.cinematic #panel .window-location,body.cinematic #panel .archive-intro,body.cinematic #panel .eyebrow,
+body.cinematic #panel .about-grid small,#console-help,#console-help .archive-count,#console-help kbd,
+body.cinematic #panel #console-help button{font-size:12px}
+body.cinematic #panel h1{font-size:18px;margin:2px 0 12px}
+body.cinematic #panel .eyebrow{display:none}
+body.cinematic #panel .category-grid{gap:12px}
+body.cinematic #panel .collection-item{min-height:96px;gap:16px;padding:10px 6px}
+body.cinematic #panel .collection-item strong{font-size:15px;line-height:1.3}
+body.cinematic #panel .collection-copy div{font-size:12px}
+body.cinematic #panel:has(.collection-shelf){width:min(36vw,420px)}
+body.cinematic #panel:has(.collection-shelf) #panel-content{padding:12px 14px 16px}
+body.cinematic #panel:has(.collection-shelf) .archive-count,
+body.cinematic #panel:not(:has(.category-grid,.grid)) #console-help span:nth-child(-n+2){display:none}
+body.cinematic #panel #console-help button{margin-left:auto;min-height:30px}
+body.cinematic #panel .about-intro p{margin:4px 0 10px}
+@media(max-width:759px){
+ body.cinematic .brand{font-size:18px}
+ body.cinematic .brand #subtitle{font-size:12px}
+ body.cinematic .brand #brand-fields{font-size:11px}
+ body.cinematic header nav button{font-size:13px;min-width:0}
+ body.cinematic #hint{left:12px;bottom:56px}
+ body.cinematic #panel:has(.collection-shelf){width:calc(100% - 16px)}
+ body.cinematic #panel,body.cinematic #panel .about-intro,body.cinematic #panel .collection-item strong,
+ body.cinematic #panel .about-grid a,body.cinematic #panel .contact-card p{font-size:14px}
+ body.cinematic #panel h1{font-size:16px}
+ body.cinematic #panel .window-bar{font-size:14px;top:-3px}
+ body.cinematic #panel #console-help span:nth-child(-n+3){display:none}
+ body.cinematic #panel #console-help{padding:3px 7px}
+ body.cinematic #panel #console-help .archive-count{margin:0}
+ body.cinematic #panel #console-help button{min-height:38px}
+ body.cinematic #panel .category-card{min-height:74px}
+ body.cinematic #panel .collection-item{min-height:82px;padding:8px 4px}
+ body.cinematic #panel .collection-object{width:46px;height:61px}
+ body.cinematic #panel .collection-music .collection-object{width:58px;height:58px}
+ body.cinematic #panel .collection-films .collection-object::after{inset:25px 4px 8px}
+ body.cinematic #panel .window-location{padding:5px 7px}
+ body.cinematic #panel .archive-intro{margin-bottom:12px}
+ body.cinematic #panel .category-copy strong{font-size:14px}
+}
+@media(max-width:349px){
+ body.cinematic #panel .category-grid{grid-template-columns:1fr;gap:6px}
+ body.cinematic #panel .category-card{min-height:46px;padding:6px 10px;gap:12px}
+ #desktop-session{min-width:0;flex:1}
+}
+
+/* Keep the secondary text legible against both the day and night walls. */
+body.cinematic .brand #brand-fields,body.cinematic .console-label{color:var(--ice);font-size:12px}
+body.cinematic .console-label{letter-spacing:1px}
+body.cinematic .brand,body.cinematic #hint{text-shadow:1px 1px 0 #030516}
+body.cinematic .start-items [data-status]::after,#desktop-session{font-size:12px}

@@ -79,7 +79,8 @@ export function buildCatModel(cat) {
   function oval(position, scale, parent = cat, name = '') {
     const o = mesh(new THREE.SphereGeometry(1, 8, 6), fur, position, parent, name); o.scale.set(...scale); return o;
   }
-  oval([0, .41, -.015], [.175, .335, .19], cat, 'Seated_torso');
+  oval([0, .41, -.015], [.192, .342, .19], cat, 'Seated_torso');
+  oval([0, .604, .012], [.181, .147, .147], cat, 'Shoulders');
   mesh(new THREE.CylinderGeometry(.12, .105, .18, 8), fur, [0, .755, -.015], cat, 'Connected_neck');
   oval([0, .28, .065], [.19, .215, .205], cat, 'Round_belly');
   oval([0, .13, -.055], [.205, .135, .18], cat, 'Seated_haunches');
@@ -88,10 +89,10 @@ export function buildCatModel(cat) {
   const arms = [-1, 1].map(sign => {
     const shoulder = new THREE.Vector3(sign * .145, .65, .065);
     const elbow = new THREE.Vector3(sign * .175, .667, .255);
-    const upper = mesh(new THREE.CylinderGeometry(.052, .061, 1, 7), fur, [0, 0, 0]);
-    const forearm = mesh(new THREE.CylinderGeometry(.045, .052, 1, 7), fur, [0, 0, 0]);
-    const joint = oval(elbow.toArray(), [.054, .053, .054]);
-    const paw = oval([sign * .14, .728, .455], [.065, .036, .083], cat, sign < 0 ? 'Typing_left_paw' : 'Typing_right_paw');
+    const upper = mesh(new THREE.CylinderGeometry(.055, .072, 1, 7), fur, [0, 0, 0]);
+    const forearm = mesh(new THREE.CylinderGeometry(.042, .055, 1, 7), fur, [0, 0, 0]);
+    const joint = oval(elbow.toArray(), [.057, .056, .057]);
+    const paw = oval([sign * .14, .735, .455], [.074, .043, .082], cat, sign < 0 ? 'Typing_left_paw' : 'Typing_right_paw');
     return { shoulder, elbow, upper, forearm, joint, paw, sign };
   });
   const up = new THREE.Vector3(0, 1, 0);
@@ -116,7 +117,9 @@ export function buildCatModel(cat) {
     if (active) typingTime += dt * typingSpeed;
     for (const arm of arms) {
       const lift = reduced || !active ? 0 : Math.max(0, Math.sin(typingTime + (arm.sign > 0 ? Math.PI : 0))) * .028;
-      arm.paw.position.y = .728 + lift;
+      arm.lifted = lift > .002;
+      arm.paw.position.y = .735 + lift;
+      arm.paw.rotation.x = -lift * 4;
       const elbow = arm.elbow.clone(); elbow.y += lift * .3;
       arm.joint.position.copy(elbow);
       segment(arm.upper, arm.shoulder, elbow); segment(arm.forearm, elbow, arm.paw.position);
@@ -205,11 +208,15 @@ export function buildCatModel(cat) {
     });
     const count=points.length,center=new THREE.Vector3();
     points.forEach(p=>center.add(new THREE.Vector3(...p)));center.multiplyScalar(1/count);
-    points.push([center.x,center.y,.065],[center.x,center.y,-.07]);
+    // A folded rim surrounds a recessed inner ear, all on the ear's moving mesh.
+    const rim=points.map(([x,y])=>[center.x+(x-center.x)*.68,center.y+(y-center.y)*.68,.043]);
+    points.push(...rim,[center.x,center.y,.019],[center.x,center.y,-.07]);
     const faces=[];
     for(let i=0;i<count;i++){
-      const j=(i+1)%count;faces.push([i,j,count],[j,i,count+1]);
+      const j=(i+1)%count;
+      faces.push([i,j,count+i],[j,count+j,count+i],[j,i,2*count+1]);
     }
+    for(let i=0;i<count;i++)faces.push([count+i,count+(i+1)%count,2*count]);
     const index=[];
     for(const tri of faces){
       const [a,b,c]=tri.map(i=>new THREE.Vector3(...points[i]));
@@ -220,7 +227,9 @@ export function buildCatModel(cat) {
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));
     g.setAttribute('uv',new THREE.Float32BufferAttribute(points.flatMap(([x,y])=>[(Math.abs(x)-.08)/.28,(y-.12)/.36]),2));
     g.setIndex(index);g.computeVertexNormals();
-    const ear=mesh(g,earMaterial,[0,0,0],head,side===0?'Left_solid_ear':'Right_solid_ear');ear.userData.auditClosed=true;
+    g.addGroup(0,count*9,0);g.addGroup(count*9,count*3,1);
+    const inner=new THREE.MeshStandardMaterial({color:'#64485e',emissive:'#21152a',roughness:1});
+    const ear=mesh(g,[earMaterial,inner],[0,0,0],head,side===0?'Left_solid_ear':'Right_solid_ear');ear.userData.auditClosed=true;
   }
   const whiskerMat=new THREE.MeshStandardMaterial({color:'#292626',roughness:1});
   for(const sign of [-1,1])for(let i=0;i<3;i++){
@@ -237,6 +246,17 @@ export function buildCatModel(cat) {
   const hpMat=new THREE.MeshStandardMaterial({color:'#242939',roughness:.85,flatShading:true});
   const bandPoints=[];for(let i=0;i<=10;i++){const a=i/10*Math.PI;bandPoints.push(new THREE.Vector3(Math.cos(a)*.319,Math.sin(a)*.267-.005,-.142));}
   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bandPoints),12,.029,6),hpMat,[0,0,0],headset);
-  for(const x of [-.304,.304]){const pad=mesh(new THREE.SphereGeometry(1,8,5),hpMat,[x,-.025,-.098],headset);pad.scale.set(.057,.126,.09);}
+  const leather=new THREE.MeshStandardMaterial({color:'#191927',roughness:.94,flatShading:true});
+  const trim=new THREE.MeshStandardMaterial({color:'#727aa5',roughness:.48,metalness:.18,flatShading:true});
+  for(const side of [-1,1]){
+    const pad=mesh(new THREE.SphereGeometry(1,10,6),leather,[side*.278,-.024,-.078],headset,'Ear_cushion');
+    pad.scale.set(.06,.129,.107);
+    for(const [x,r,h,m] of [[.318,.116,.047,hpMat],[.343,.103,.009,trim],[.353,.094,.018,hpMat]]){
+      const cup=mesh(new THREE.CylinderGeometry(r*.92,r,h,10),m,[side*x,-.024,-.078],headset,'Headphone_shell');
+      cup.rotation.z=-side*Math.PI/2;cup.scale.z=.84;
+    }
+    const pin=mesh(new THREE.CylinderGeometry(.024,.024,.01,8),trim,[side*.322,.076,-.128],headset,'Band_hinge');
+    pin.rotation.z=Math.PI/2;
+  }
   return {head,skull,tail,arms,type};
 }

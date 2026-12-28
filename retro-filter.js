@@ -1,5 +1,20 @@
-// A static full-page CRT treatment; artwork originals remain untouched on disk.
+// Generate one sparse noise tile per visit, without a per-frame canvas update.
+function createGrain(){
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=256;
+  const ctx=tile.getContext('2d');
+  const pixels=ctx.createImageData(256,256);
+  for(let i=0;i<pixels.data.length;i+=4){
+    if(Math.random()>.042)continue;
+    const value=Math.random()<.65?235:0;
+    pixels.data.fill(value,i,i+3);
+    pixels.data[i+3]=8+Math.random()*19;
+  }
+  ctx.putImageData(pixels,0,0);
+  return 'url("'+tile.toDataURL()+'")';
+}
 export function createRetroFilter(panelContent) {
+  document.querySelector('#scene').style.setProperty('--crt-grain',createGrain());
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
   svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');
   svg.style.cssText='position:absolute;pointer-events:none;overflow:hidden';

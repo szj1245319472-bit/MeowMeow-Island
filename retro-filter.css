@@ -1,13 +1,23 @@
-/* CRT glass is attached to each surface so the scene and readable UI can
-   use different strengths. Noise is static: no flickering frame work. */
+@keyframes crt-grain {
+  to {transform:translate(-211px,-173px)}
+}
+#scene{overflow:hidden;isolation:isolate}
+body.retro-filter #scene canvas{filter:url('#retro-color-steps')}
+body.retro-filter .grain-plane{position:absolute;inset:0 -216px -176px 0;pointer-events:none;z-index:1;background-image:var(--crt-grain,none)}
+#scene::before{
+  --crt-scene:repeating-linear-gradient(180deg,rgba(1,2,12,.32) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(194,212,229,.012) 0 1px,transparent 1px 3px);
+}
 :root{
-  --crt-scene:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(5,9,51,.065) 2px,rgba(5,9,51,.065) 3px),repeating-linear-gradient(90deg,rgba(194,212,229,.012) 0px,rgba(194,212,229,.012) 1px,transparent 1px,transparent 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='1' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.04'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   --crt-ui:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(5,9,51,.015) 2px,rgba(5,9,51,.015) 3px);
 }
-body.retro-filter #scene,body.retro-filter header,body.retro-filter #scene-controls,body.retro-filter #tooltip,body.retro-filter #journey,body.retro-filter #panel{filter:url('#retro-color-steps')}
+body.retro-filter header,body.retro-filter #scene-controls,body.retro-filter #tooltip,body.retro-filter #journey,body.retro-filter #panel{filter:url('#retro-color-steps')}
 @media(min-width:651px){#scene-controls{position:absolute;inset:0;pointer-events:none}#scene-controls .shortcuts{pointer-events:auto}}
 body.retro-filter #scene::before,body.retro-filter header::after,body.retro-filter #desktop-taskbar::after,body.retro-filter #start-menu::after,body.retro-filter #panel::after{content:'';position:absolute;inset:0;pointer-events:none}
 body.retro-filter #scene::before{z-index:2;background-image:var(--crt-scene);box-shadow:inset 0 0 100px rgba(5,9,51,.12)}
+@media(prefers-reduced-motion:no-preference){
+  body.retro-filter:not(.archive-open) .grain-plane{animation:crt-grain 4s steps(32,end) infinite}
+}
 body.retro-filter header::after,body.retro-filter #desktop-taskbar::after,body.retro-filter #start-menu::after,body.retro-filter #panel::after{background-image:var(--crt-ui)}
 body.retro-filter #panel::after{z-index:20;box-shadow:inset 0 0 55px rgba(5,9,51,.04)}
 body.retro-filter #panel img{image-rendering:pixelated}
