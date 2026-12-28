@@ -5,13 +5,13 @@
 body.retro-filter #scene canvas{filter:url('#retro-color-steps')}
 body.retro-filter .grain-plane{position:absolute;inset:0 -216px -176px 0;pointer-events:none;z-index:1;background-image:var(--crt-grain,none)}
 #scene::before{
-  --crt-scene:repeating-linear-gradient(180deg,rgba(1,2,12,.32) 0 1px,transparent 1px 3px),
+  --crt-scene:repeating-linear-gradient(180deg,rgba(1,2,12,.27) 0 1px,transparent 1px 3px),
     repeating-linear-gradient(90deg,rgba(194,212,229,.012) 0 1px,transparent 1px 3px);
 }
 :root{
   --crt-ui:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(5,9,51,.015) 2px,rgba(5,9,51,.015) 3px);
 }
-body.retro-filter header,body.retro-filter #scene-controls,body.retro-filter #tooltip,body.retro-filter #journey,body.retro-filter #panel{filter:url('#retro-color-steps')}
+
 @media(min-width:651px){#scene-controls{position:absolute;inset:0;pointer-events:none}#scene-controls .shortcuts{pointer-events:auto}}
 body.retro-filter #scene::before,body.retro-filter header::after,body.retro-filter #desktop-taskbar::after,body.retro-filter #start-menu::after,body.retro-filter #panel::after{content:'';position:absolute;inset:0;pointer-events:none}
 body.retro-filter #scene::before{z-index:2;background-image:var(--crt-scene);box-shadow:inset 0 0 100px rgba(5,9,51,.12)}

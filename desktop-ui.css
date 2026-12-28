@@ -280,3 +280,53 @@ body.cinematic .brand #brand-fields,body.cinematic .console-label{color:var(--ic
 body.cinematic .console-label{letter-spacing:1px}
 body.cinematic .brand,body.cinematic #hint{text-shadow:1px 1px 0 #030516}
 body.cinematic .start-items [data-status]::after,#desktop-session,#desktop-clock{font-size:12px}
+/* Keep type outside the scene's color quantization. */
+
+body.retro-filter #panel h1{ text-shadow:none }
+body.cinematic .brand{font-size:26px;letter-spacing:1.2px;color:#e1edf8}
+body.cinematic .console-label{font:12px/1.4 Consolas,monospace;letter-spacing:.7px;color:var(--ice)}
+body.cinematic .brand #subtitle{font-size:15px;line-height:1.4;margin-top:7px;color:#e1edf8}
+body.cinematic .brand #brand-fields{font-size:13px;line-height:1.4;margin-top:1px;letter-spacing:.15px}
+body.cinematic #hint,body.cinematic #tooltip,#desktop-clock,#desktop-session{font-size:13px;letter-spacing:0}
+#desktop-clock{font-variant-numeric:tabular-nums}
+body.cinematic header nav button:is(:hover,:focus-visible),body.cinematic #desktop-start:hover{
+  background:var(--navy);color:var(--ice);outline-color:var(--ice)
+}
+body.cinematic #panel .window-bar{font: bold 15px/1.3 Tahoma,'Microsoft YaHei',sans-serif;letter-spacing:.15px;color:#e1edf8}
+body.cinematic #panel .window-location{font:13px/1.4 Consolas,'Microsoft YaHei',monospace}
+body.cinematic #panel .archive-intro,body.cinematic #panel .collection-copy div,
+body.cinematic #panel .about-grid small{font-size:14px;line-height:1.6;color:var(--navy);letter-spacing:0}
+body.cinematic #panel #console-help{gap:10px;font-size:13px}
+#console-help .archive-count{margin-left:auto}
+body.cinematic #panel #console-help button{margin-left:0;min-height:34px;font-size:13px}
+body.cinematic #panel #console-help button[aria-pressed=true]{background:var(--navy);color:var(--ice);outline-color:var(--ice)}
+body.cinematic #panel.folders{width:min(640px,72vw)}
+body.cinematic #panel.folders #panel-content{padding:12px}
+body.cinematic #panel.folders #panel-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+body.cinematic #panel.folders .archive-intro{margin:0 4px 10px}
+body.cinematic #panel .category-grid{background:var(--ice);box-shadow:var(--sunken);padding:8px;gap:4px}
+body.cinematic #panel .category-card{
+  min-height:88px;gap:14px;padding:12px 16px;border:0;box-shadow:none;background:transparent
+}
+body.cinematic #panel .category-card .folder-glyph{width:36px;height:36px}
+body.cinematic #panel .category-copy strong{font-size:16px;letter-spacing:0}
+body.cinematic #panel .category-card:is(:hover,:focus-visible,[aria-pressed=true]){
+  background:var(--navy);color:var(--ice);box-shadow:none
+}
+body.cinematic #panel .category-card:is(:hover,:focus-visible,[aria-pressed=true]) strong{color:var(--ice)}
+body.cinematic #panel .category-card:is(:hover,:focus-visible,[aria-pressed=true]) .folder-glyph{color:var(--yellow)}
+body.cinematic #panel .category-card:focus-visible{outline:1px dotted var(--ice);outline-offset:-4px}
+@media(max-width:759px){
+ body.cinematic .brand{font-size:20px;letter-spacing:.8px}
+ body.cinematic .brand #subtitle{font-size:14px;margin-top:4px}
+ body.cinematic .brand #brand-fields{font-size:12px}
+ body.cinematic .console-label{margin-bottom:3px}
+ body.cinematic #panel.folders{width:calc(100% - 16px);max-height:calc(100dvh - 64px)}
+ body.cinematic #panel.folders #panel-content{padding:8px}
+ body.cinematic #panel .category-card{padding:8px 5px;min-height:76px;gap:7px}
+ body.cinematic #panel .category-copy strong{font-size:14px}
+ body.cinematic #panel .category-card .folder-glyph{width:26px;height:26px}
+ body.cinematic #panel #console-help button{min-height:40px;margin-left:auto}
+ body.cinematic #panel #console-help .archive-count{margin-left:0}
+ body.cinematic #hint{left:0;right:0;text-align:center}
+}
