@@ -20,3 +20,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Cloudflare Pages 使用独立项目，选择 preview 作为该项目的发布分支，关闭其他分支的自动预览。构建命令为 node scripts/preview.mjs，输出目录为 dist，根目录为仓库根目录。每次推送 preview 后检查构建结果。GitHub Pages 正式站继续使用 main。
 
 预览地址可公开访问。禁止索引不等于访问控制，请勿上传未授权公开的素材。验证通过后仅将已审核的网站改动合并到 main。
+
+- [固定预览网址](https://meowmeow-island-preview.pages.dev/) 随 preview 分支成功部署而更新。
+- [正式网站](https://szj1245319472-bit.github.io/MeowMeow-Island/) 由 main 分支发布。
+
+云端编辑预览版时请选择 preview 分支。Cloudflare Pages 项目 meowmeow-island-preview 的 Production 指预览站自身，核对部署记录中的提交编号即可判断当前版本。
