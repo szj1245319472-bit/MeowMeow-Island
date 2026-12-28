@@ -279,4 +279,4 @@ body.cinematic #panel .about-intro p{margin:4px 0 10px}
 body.cinematic .brand #brand-fields,body.cinematic .console-label{color:var(--ice);font-size:12px}
 body.cinematic .console-label{letter-spacing:1px}
 body.cinematic .brand,body.cinematic #hint{text-shadow:1px 1px 0 #030516}
-body.cinematic .start-items [data-status]::after,#desktop-session{font-size:12px}
+body.cinematic .start-items [data-status]::after,#desktop-session,#desktop-clock{font-size:12px}
