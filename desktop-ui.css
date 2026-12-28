@@ -39,7 +39,7 @@ body.retro-filter #desktop-taskbar,body.retro-filter #start-menu{filter:url('#re
 body.cinematic #panel{inset:32px 24px 62px auto;width:min(960px,66vw);height:calc(100dvh - 94px);max-height:none;padding:4px 4px 0;background:var(--chrome);color:var(--navy);border:0;border-radius:0;outline:0;box-shadow:var(--raised),7px 7px 0 rgb(var(--navy-rgb) / .45);backdrop-filter:none;scrollbar-color:var(--chrome) var(--ice);overscroll-behavior:contain;scrollbar-width:auto}
 body.cinematic #panel::backdrop{background:rgb(var(--navy-rgb) / .12);backdrop-filter:none}
 body.cinematic #panel[open]{animation:desktop-open .24s ease-out both}
-.window-bar{position:sticky;top:-4px;display:flex;align-items:center;gap:7px;min-height:29px;padding:3px 4px;background:linear-gradient(90deg,var(--navy),var(--indigo));color:var(--ice);z-index:5;font:bold 12px Tahoma,'Microsoft YaHei',sans-serif}
+.window-bar{position:sticky;top:-4px;display:flex;align-items:center;gap:7px;min-height:29px;padding:3px 4px;background:linear-gradient(90deg,var(--navy),#373f74);color:var(--ice);z-index:5;font:bold 12px Tahoma,'Microsoft YaHei',sans-serif}
 .window-mark{font:17px monospace;color:var(--ice)}#window-title{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 body.cinematic #panel #close{position:static;float:none;width:22px;height:21px;min-height:21px;margin:0;padding:0;background:var(--chrome);color:var(--navy);box-shadow:var(--raised);border:0;border-radius:0;font:bold 18px/20px Arial}
 .window-location{display:flex;align-items:center;gap:9px;padding:8px 9px;background:var(--chrome);border-bottom:1px solid var(--indigo);font:11px Tahoma,'Microsoft YaHei',sans-serif;color:var(--navy)}
@@ -55,7 +55,7 @@ body.cinematic #panel .work-image{padding:4px;background:var(--chrome);border:0;
 body.cinematic #panel .work img{height:clamp(180px,28vh,310px);background:var(--ice);transition:none}
 body.cinematic #panel .work:hover img{transform:none}
 body.cinematic #panel .work span{display:flex;gap:7px;align-items:center;justify-content:center;padding:8px 5px;margin-top:5px;color:var(--navy);font-size:12px}
-body.cinematic #panel .work span small{color:var(--indigo);font:10px monospace}.work span b{display:none}
+body.cinematic #panel .work span small{color:var(--navy);font:12px monospace}.work span b{display:none}
 body.cinematic #panel .work:hover,body.cinematic #panel .work:focus-visible{border:1px dotted var(--navy);background:transparent;box-shadow:none;transform:none;outline:none}
 body.cinematic #panel .work:hover span,body.cinematic #panel .work:focus-visible span{background:var(--navy);color:var(--ice)}
 body.cinematic #panel .work:hover small,body.cinematic #panel .work:focus-visible small{color:var(--lilac)}
@@ -123,7 +123,7 @@ body.cinematic #panel .case-media .full-image{margin:0;max-height:none;padding:0
 .about-grid h2{margin:0 0 8px;color:var(--navy);font-size:15px}
 .about-grid p{margin:0 0 9px;line-height:1.65}
 .about-grid strong{display:block;font-size:14px}
-.about-grid small{display:block;color:var(--indigo);font-size:11px}
+.about-grid small{display:block;color:var(--navy);font-size:12px}
 .about-grid a{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:759px){.about-grid{grid-template-columns:1fr}}
 @media(max-width:759px){body.cinematic #desktop-taskbar .tools{position:static;inset:auto;width:auto;right:auto;left:auto;bottom:auto;justify-content:flex-start;margin-left:auto}body.cinematic #desktop-taskbar .tools button{font-size:10px;padding:3px 5px}#desktop-session{min-width:0;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -147,11 +147,11 @@ body.cinematic #panel .category-card:hover,body.cinematic #panel .category-card:
 .category-copy strong{font-size:18px;line-height:1.35;color:var(--navy)}
 .category-copy small{font-size:11px;line-height:1.45;color:var(--indigo)}
 .contact-card{max-width:640px;margin-top:14px;padding:25px;background:var(--ice);box-shadow:var(--sunken)}
-.contact-label{font:11px monospace;letter-spacing:1px;color:var(--indigo)}
+.contact-label{font:12px monospace;letter-spacing:.4px;color:var(--navy)}
 body.cinematic #panel .contact-email{display:block;margin:14px 0;font-size:clamp(18px,3vw,28px);font-weight:bold;overflow-wrap:anywhere}
 .contact-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 body.cinematic #panel .contact-actions button{min-height:44px;padding:8px 16px}
-#copy-status{font-size:13px;color:var(--indigo)}
+#copy-status{font-size:13px;color:var(--navy)}
 .contact-card p{margin:18px 0 0;font-size:15px;line-height:1.7}
 @media(max-width:759px){
   body.cinematic header{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}
